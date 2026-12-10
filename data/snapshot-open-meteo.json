@@ -1,23 +1,27 @@
 {
-  "status_data": "SNAPSHOT CADANGAN - DATA SIMULASI KUALITAS UDARA JAKARTA",
-  "tanggal_snapshot": "2026-11-24",
-  "sumber": "Open-Meteo / CAMS Air Quality API (Simulasi Regional Jakarta)",
-  "lokasi": {
-    "nama": "Jakarta",
-    "latitude": -6.2,
-    "longitude": 106.8,
-    "timezone": "Asia/Jakarta"
+  "metadata": {
+    "title": "Snapshot Faktor Emisi Ketenagalistrikan Indonesia",
+    "note": "Sumber BACA-SAJA untuk aplikasi Jejak Karbon Listrik Kos (Group 9 - Jalur B). Dipisahkan dari penyimpanan data CRUD."
   },
-  "hourly": {
-    "time": [
-      "2026-11-24T06:00",
-      "2026-11-24T09:00",
-      "2026-11-24T12:00",
-      "2026-11-24T15:00",
-      "2026-11-24T18:00"
-    ],
-    "pm2_5": [28.5, 42.1, 35.0, 31.2, 46.8],
-    "pm10": [45.0, 68.4, 59.2, 52.1, 74.5],
-    "us_aqi": [85, 117, 99, 91, 129]
-  }
+  "factors": [
+    {
+      "id": "latihan-087",
+      "label": "Faktor latihan (sintetis)",
+      "value": 0.87,
+      "unit": "kg CO2/kWh",
+      "year": 2026,
+      "source": "Contoh hitung dari brief proyek, bukan faktor resmi",
+      "status": "latihan"
+    },
+    {
+      "id": "esdm-2022-nasional",
+      "label": "Faktor Emisi GRK Sistem Ketenagalistrikan Nasional (ESDM)",
+      "value": 0.85,
+      "unit": "kg CO2/kWh",
+      "year": 2022,
+      "source": "Kementerian ESDM (Laporan Faktor Emisi GRK Sistem Ketenagalistrikan Tahun 2022)",
+      "sourceUrl": "https://gatrik.esdm.go.id/assets/uploads/download_index/files/96d7c-nilai-fe-grk-sistem-ketenagalistrikan-tahun-2022.pdf",
+      "status": "tervalidasi"
+    }
+  ]
 }
