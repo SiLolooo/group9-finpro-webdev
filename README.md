@@ -1,7 +1,7 @@
-# Group 9 - Udara Sehat Harian: Informasi Kualitas Udara & Catatan Aktivitas (SDG 11.6 & 3.9)
+# Group 9 - Jejak Karbon Listrik Kos: Hitung, Bandingkan Unit & Per Kapita (SDG 7.3 & 13.3)
 
 Final Project Web Development - HITLAB 26.2  
-**Studi Kasus:** Jalur B — Pekerja luar ruang mencatat durasi aktivitas dan meninjau perkiraan kondisi kualitas udara pada jam terkait.
+**Studi Kasus:** Jalur B — Pengelola kos membandingkan maksimal tiga unit pada bulan yang sama, serta menyertakan jumlah penghuni bila membandingkan emisi per kapita.
 
 ## Link Aplikasi (Kalian nanti edit sesuai dengan versi yang kalian buat) 
 - **Live App deployment (Vercel):** `[Isi URL deploy Vercel]`
@@ -9,51 +9,52 @@ Final Project Web Development - HITLAB 26.2
 
 ## Tim & Pembagian Peran
 - **[Anggota 1]** - **Frontend & Styling (HTML & Tailwind CSS)**  
-  Membangun seluruh antarmuka web responsif: halaman informasi & skala indeks US AQI, pilihan lokasi umum, tabel/grafik prakiraan 24 jam (`PM2.5`, `PM10`, `US AQI`), serta form & daftar jurnal aktivitas.
+  Membangun antarmuka web responsif: banner informasi mode latihan & SDG 7.3/13.3, dropdown faktor emisi, form input catatan unit kos (nama unit, bulan, kWh, jumlah penghuni), tabel riwayat CRUD, serta panel perbandingan maksimal 3 unit.
 - **[Anggota 2]** - **Frontend Logic & Integrasi (JavaScript & Fetch API)**  
-  Menghubungkan tampilan dengan Backend API, mengatur DOM Manipulation, state loading/empty/error, timestamp pembaruan, serta mekanisme fallback ke snapshot data cadangan.
+  Menghubungkan tampilan dengan Backend API, mengatur DOM Manipulation, validasi pilihan maksimal 3 unit pada bulan yang sama, perhitungan emisi total vs per kapita (`emisi ÷ jumlah penghuni`), state loading/empty/error, serta mekanisme fallback faktor emisi cadangan.
 - **[Anggota 3]** - **Backend, API Contract & Deployment (Express.js & Vercel)**  
-  Membangun server Express.js (`GET /api/air-quality`, CRUD `/api/activities`), mengintegrasikan `storageAdapter.js`, deploy Vercel, serta mengelola Pull Request di GitHub.
+  Membangun server Express.js (`GET /api/faktor-emisi`, `POST /api/emisi`, CRUD `/api/readings`), validasi input (kWh tidak negatif, jumlah penghuni minimal 1), integrasi `storageAdapter.js`, deploy Vercel, serta mengelola Pull Request di GitHub.
 
 ## Konvensi Repositori
 - **Struktur Folder:**
   - `/frontend` : Halaman antarmuka (HTML, Tailwind CSS, JavaScript)
   - `/backend` : Server API (Node.js, Express.js, dan `storageAdapter.js`)
-  - `/data` : Snapshot data cadangan prakiraan kualitas udara (`snapshot-open-meteo.json`)
+  - `/data` : Snapshot data cadangan faktor emisi (`snapshot-faktor-emisi.json`)
 - **Aturan Git:**
   - Dilarang push langsung ke `main` setelah setup awal selesai.
-  - Gunakan format branch: `feat/nama-fitur` (contoh: `feat/tabel-aqi`, `feat/crud-aktivitas`).
+  - Gunakan format branch: `feat/nama-fitur` (contoh: `feat/form-unit-kos`, `feat/perbandingan-unit`).
   - Lakukan Pull Request untuk menggabungkan kode ke `main`.
 
-## Batasan Demo & Atribusi Data
-- Sumber data prakiraan kualitas udara berasal dari **Open-Meteo / CAMS Air Quality API**.
-- Angka prakiraan pada koordinat pilihan merupakan simulasi model regional per jam, bukan pembacaan sensor di lokasi pengguna maupun pengukuran dosis paparan kesehatan.
-- Jurnal hanya mencatat aktivitas harian dan meninjau perkiraan kondisi pada jam terkait (tidak menjanjikan "jam paling aman").
-- Aplikasi menyediakan **snapshot data cadangan berlabel tanggal** apabila API live tidak tersedia saat pengujian.
+## Batasan Demo & Mode Latihan
+- Aplikasi ini menggunakan faktor emisi sintetis berlabel **"latihan"** (`0.87 kg CO2/kWh`) untuk tujuan pembelajaran dan simulasi; mode latihan menonaktifkan klaim jejak karbon nyata.
+- Perhitungan menggunakan satuan `kg CO2` (`1 t CO2/MWh = 1 kg CO2/kWh`) dan tidak mencampurkan faktor emisi yang berbeda tanpa penjelasan.
+- Aplikasi menyediakan **snapshot data cadangan berlabel** untuk daftar faktor emisi apabila server tidak terjangkau saat pengujian.
 
 ## Alur Penggunaan Aplikasi (User Flow)
-1. **Literasi & Skala US AQI:** Pengguna (pekerja luar ruang) membuka web untuk membaca penjelasan batasan data prakiraan serta kategori indeks `US AQI` (tanpa konversi sembarangan ke ISPU).
-2. **Cek Prakiraan 24 Jam:** Pengguna memilih lokasi umum (default Jakarta) untuk melihat tabel/grafik prakiraan per jam (`PM2.5` dalam µg/m³, `PM10` dalam µg/m³, dan `US AQI`).
-3. **Jurnal Aktivitas Luar Ruang (CRUD):** Pengguna mencatat rencana atau riwayat aktivitasnya (nama aktivitas, jam mulai/durasi, lokasi, catatan) dan dapat melihat, mengedit, atau menghapusnya untuk ditinjau terhadap perkiraan udara pada jam terkait.
+1. **Edukasi & Faktor Emisi:** Pengelola kos membuka web, membaca penjelasan mode latihan (`0.87 kg CO2/kWh`) serta cakupan target SDG 7.3 & 13.3.
+2. **Input Catatan Listrik per Unit (CRUD):** Pengelola kos mencatat pemakaian listrik tiap unit/kamar (nama unit, bulan/tahun, konsumsi `kWh`, dan jumlah penghuni $\ge 1$) serta dapat melihat, mengedit, atau menghapus catatan tersebut.
+3. **Perbandingan Maksimal 3 Unit (Bulan yang Sama):** Pengelola kos memilih satu bulan tertentu lalu memilih **maksimal 3 unit** untuk membandingkan konsumsi dan estimasi emisinya secara berdampingan.
+4. **Mode Perbandingan Per Kapita:** Pengelola kos dapat melihat perbandingan emisi per penghuni (`Emisi Total ÷ Jumlah Penghuni`) agar perbandingan antar kamar/unit dengan jumlah penghuni berbeda tetap adil dan sepadan.
 
 ## Alur Data & Arsitektur Sistem
 - **Frontend (`index.html` + `app.js`)** ──(HTTP Fetch)──► **Backend Express**
-- **Backend (`GET /api/air-quality`)** ──(Live API)──► Open-Meteo / CAMS Air Quality API
-- **Backend (`GET /api/air-quality`)** ──(Fallback)──► `/data/snapshot-open-meteo.json` (jika API live gagal)
-- **Backend (`CRUD /api/activities`)** ──(Simpan)──► `storageAdapter.js` (JSON)
+- **Backend (`GET /api/faktor-emisi`)** ──(Baca)──► `/data/snapshot-faktor-emisi.json`
+- **Backend (`POST /api/emisi`)** ──(Hitung)──► Estimasi emisi total (`kWh × 0.87`) & emisi per kapita
+- **Backend (`CRUD /api/readings`)** ──(Simpan)──► `storageAdapter.js` (JSON)
 
 ## Daftar Endpoint API (Backend)
-- `GET /api/air-quality` — Mengambil prakiraan kualitas udara 24 jam (`PM2.5`, `PM10`, `US AQI`) dari Open-Meteo atau snapshot cadangan
-- `GET /api/activities` — Menampilkan seluruh riwayat catatan aktivitas luar ruang
-- `POST /api/activities` — Menambah catatan aktivitas baru (nama aktivitas, jam/durasi, lokasi, catatan)
-- `PUT /api/activities/:id` — Mengubah catatan aktivitas berdasarkan ID
-- `DELETE /api/activities/:id` — Menghapus catatan aktivitas berdasarkan ID
+- `GET /api/faktor-emisi` — Mengambil daftar faktor emisi baca-saja berlabel sumber & tahun (`0.87 kg CO2/kWh`)
+- `POST /api/emisi` — Menghitung estimasi emisi karbon total dan per kapita berdasarkan input `kWh` dan `occupants`
+- `GET /api/readings` — Menampilkan seluruh riwayat catatan listrik unit kos
+- `POST /api/readings` — Menambah catatan listrik unit baru (`unit`, `month`, `kwh`, `occupants`)
+- `PUT /api/readings/:id` — Mengubah catatan listrik unit berdasarkan ID
+- `DELETE /api/readings/:id` — Menghapus catatan listrik unit berdasarkan ID
 
 ## Tahapan Pengerjaan (Roadmap)
 - **Tahap 1 (Setup & Git):** Accept collaborator, clone repo, isi nama anggota di `README.md` via Pull Request.
-- **Tahap 2 (Frontend UI & Tabel Awal):** Buat layout responsif (HTML + Tailwind CSS) untuk tabel prakiraan 24 jam, penjelasan skala US AQI, dan form jurnal aktivitas.
-- **Tahap 3 (Backend & Integrasi API):** Buat server Express.js untuk mengambil data Open-Meteo (dengan fallback ke file snapshot) serta endpoint CRUD jurnal via `storageAdapter.js`.
-- **Tahap 4 (Deploy & Finalisasi):** Deploy full-stack ke Vercel, update link live demo di `README.md`, dan pastikan atribusi Open-Meteo/CAMS tampil jelas.
+- **Tahap 2 (Frontend UI & Tabel Perbandingan Awal):** Buat layout responsif (HTML + Tailwind CSS) untuk form input unit kos, tabel riwayat, dan panel perbandingan maksimal 3 unit.
+- **Tahap 3 (Backend & Integrasi API):** Buat server Express.js untuk endpoint faktor emisi, kalkulasi emisi per kapita, serta CRUD catatan unit via `storageAdapter.js`.
+- **Tahap 4 (Deploy & Finalisasi):** Deploy full-stack ke Vercel, update link live demo di `README.md`, dan uji seluruh skenario (termasuk batas maksimal 3 unit & jumlah penghuni).
 
 ## Cara Menjalankan di Lokal
 1. Clone repositori ini dengan command:
