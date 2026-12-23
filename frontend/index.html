@@ -34,5 +34,56 @@
           <input id="month" type="month" required class="mt-1 w-full border rounded p-2">
         </label>
         <label>Pemakaian (kWh)
-          <input id="kwh" type=
-          
+          <input id="kwh" type="number" min="0" step="0.01" required class="mt-1 w-full border rounded p-2">
+        </label>
+        <label>Jumlah penghuni
+          <input id="occupants" type="number" min="1" step="1" required class="mt-1 w-full border rounded p-2">
+        </label>
+        <button class="sm:col-span-2 bg-teal-700 hover:bg-teal-800 text-white rounded p-2 font-medium">Simpan catatan</button>
+      </form>
+    </section>
+
+    <section class="bg-white border rounded-lg p-4">
+      <h2 class="font-semibold mb-3">Riwayat catatan</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left whitespace-nowrap">
+          <thead class="border-b">
+            <tr><th class="p-2">Unit</th><th class="p-2">Bulan</th><th class="p-2">kWh</th><th class="p-2">Penghuni</th><th class="p-2">Aksi</th></tr>
+          </thead>
+          <tbody id="tabel-riwayat">
+            <!-- contoh data dummy -->
+            <tr class="border-b">
+              <td class="p-2">Kamar A</td><td class="p-2">Des 2026</td><td class="p-2">100</td><td class="p-2">2</td>
+              <td class="p-2 space-x-2"><button class="text-teal-700">Edit</button><button class="text-red-600">Hapus</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bg-white border rounded-lg p-4">
+      <h2 class="font-semibold">Bandingkan unit</h2>
+      <p class="text-sm text-slate-600 mb-3">Pilih satu bulan, maksimal 3 unit.</p>
+      <div class="flex flex-wrap items-center gap-4 text-sm mb-3">
+        <input id="bulan-banding" type="month" class="border rounded p-2">
+        <div id="pilihan-unit" class="flex gap-3">
+          <label><input type="checkbox" checked> Kamar A</label>
+          <label><input type="checkbox" checked> Kamar B</label>
+        </div>
+      </div>
+      <div id="hasil-banding" class="grid sm:grid-cols-3 gap-3">
+        <div class="border rounded p-3">
+          <h3 class="font-medium">Kamar A</h3>
+          <p class="text-2xl font-bold text-teal-800">87 kg CO2</p>
+          <p class="text-sm">43,5 kg CO2 per orang</p>
+        </div>
+        <div class="border rounded p-3">
+          <h3 class="font-medium">Kamar B</h3>
+          <p class="text-2xl font-bold text-teal-800">69,6 kg CO2</p>
+          <p class="text-sm">69,6 kg CO2 per orang</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
