@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jejak Karbon Listrik Kos</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="bg-teal-800 text-white p-6">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-2xl font-bold">Jejak Karbon Listrik Kos</h1>
+      <p class="text-teal-100">Hitung, bandingkan unit, dan kurangi (SDG 7.3 &amp; 13.3)</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-4 space-y-6">
+    <p class="rounded border border-amber-400 bg-amber-50 p-3 text-sm">
+      <strong>Mode latihan:</strong> faktor emisi 0,87 kg CO2/kWh hanya untuk simulasi, bukan klaim jejak karbon nyata.
+    </p>
+
+    <section class="bg-white border rounded-lg p-4">
+      <h2 class="font-semibold mb-3">Catat pemakaian listrik</h2>
+      <form id="form-reading" class="grid sm:grid-cols-2 gap-3 text-sm">
+        <label class="sm:col-span-2">Faktor emisi
+          <select id="faktor" class="mt-1 w-full border rounded p-2">
+            <option value="0.87">0,87 kg CO2/kWh (latihan)</option>
+          </select>
+        </label>
+        <label>Nama unit
+          <input id="unit" required placeholder="Kamar A" class="mt-1 w-full border rounded p-2">
+        </label>
+        <label>Bulan
+          <input id="month" type="month" required class="mt-1 w-full border rounded p-2">
+        </label>
+        <label>Pemakaian (kWh)
+          <input id="kwh" type=
+          
